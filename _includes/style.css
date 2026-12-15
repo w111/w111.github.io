@@ -71,6 +71,17 @@ h2 { font-size: .9375rem; font-weight: 500; color: var(--muted); line-height: 1.
 .post { margin-top: clamp(3rem, 10vw, 6rem); }
 .post > * + * { margin-top: 1.25rem; }
 
+@media (min-width: 46rem) {
+  .wrap:has(> .intro) {
+    padding-bottom: 1rem;
+    --space: clamp(1rem, 25vh - 10.25rem, 5rem);
+  }
+  .intro { margin-top: var(--space); }
+  .intro .lead { margin-top: min(2rem, var(--space)); }
+  .intro ~ section { margin-top: var(--space); }
+  .projects li + li { margin-top: min(1.25rem, var(--space)); }
+}
+
 @media (max-width: 40rem) {
   section { grid-template-columns: minmax(0, 1fr); }
   h2 { margin-bottom: .75rem; }
